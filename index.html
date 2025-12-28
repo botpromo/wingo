@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hack Tool APK</title>
+<style>
+/* ===== RESET ===== */
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,Arial,Helvetica,sans-serif}
+:root{
+  --bg1:#050b12;--bg2:#0b1a24;--neon:#00ffa3;--cyan:#00c2ff;--ink:#e6f1ff;--muted:#9fb3c8;
+}
+body{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(1200px 600px at 50% -10%,#001b12,transparent),
+             linear-gradient(180deg,#020806,#020f0a 40%,#03140e);
+  color:var(--ink);overflow:hidden
+}
+/* ===== ANIMATED GRID ===== */
+.bg-grid{position:fixed;inset:0;pointer-events:none;opacity:.55}
+/* MATRIX RAIN */
+.bg-grid:before{content:"";position:absolute;inset:-20%;background:
+repeating-linear-gradient(90deg,rgba(0,255,120,.18) 0 1px,transparent 1px 22px),
+repeating-linear-gradient(0deg,rgba(0,255,120,.10) 0 1px,transparent 1px 28px);
+filter:blur(.2px)}
+.bg-grid:after{content:"";position:absolute;inset:0;
+background-image:linear-gradient(180deg,rgba(0,255,120,.25),rgba(0,0,0,.9));
+animation:matrix 6s linear infinite}
+@keyframes matrix{to{background-position:0 120%}}
+@keyframes grid{to{background-position:260px 260px}}/* ===== GLITCH TEXT ===== */ .glitch{position:relative;display:inline-block} .glitch:before,.glitch:after{content:attr(data-text);position:absolute;left:0;top:0;opacity:.7} .glitch:before{color:#ff4d4d;transform:translate(1px,-1px);clip-path:inset(0 0 60% 0);animation:g1 2.5s infinite} .glitch:after{color:#4d9dff;transform:translate(-1px,1px);clip-path:inset(40% 0 0 0);animation:g2 3s infinite} @keyframes g1{50%{transform:translate(2px,-2px)}} @keyframes g2{50%{transform:translate(-2px,2px)}}
+
+/* ===== CARD ===== */ .card{width:400px;max-width:95%;background:#0a1118;border-radius:20px;box-shadow:0 40px 90px rgba(0,0,0,.65);overflow:hidden} .header{padding:22px;text-align:center;background:linear-gradient(90deg,var(--neon),var(--cyan));color:#001} .header h1{font-size:22px}
+
+/* ===== HERO ===== */ .hero{padding:22px;text-align:center} .hero img{width:130px;height:130px;border-radius:18px;object-fit:cover;box-shadow:0 14px 40px rgba(0,0,0,.6);animation:float 3s ease-in-out infinite} @keyframes float{50%{transform:translateY(-8px)}} .hero h2{margin:14px 0 6px} .hero p{color:var(--muted);font-size:14px}
+
+/* ===== BUTTONS ===== */ .btn{width:100%;padding:15px;border-radius:16px;border:none;font-weight:800;letter-spacing:.3px;cursor:pointer} .btn-primary{background:linear-gradient(90deg,var(--neon),var(--cyan));color:#001} .btn-primary.pulse{animation:pulse 1.8s infinite} @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,255,163,.5)}70%{box-shadow:0 0 0 18px rgba(0,255,163,0)}100%{box-shadow:0 0 0 0 rgba(0,255,163,0)}}
+
+/* ===== PAGES ===== */ .page{padding:20px} .hidden{display:none}
+
+/* ===== TASKS ===== */ .task{display:flex;align-items:center;justify-content:space-between;background:#0f1620;border:1px solid #1b2430;border-radius:14px;padding:14px;margin-bottom:10px} .task span{font-weight:700} .task a{color:var(--neon);text-decoration:none;font-weight:800} .tick{color:var(--neon);text-align:center;font-weight:800;margin:10px 0}
+
+/* ===== PROGRESS ===== */ .progress{height:8px;background:#0f1620;border-radius:8px;overflow:hidden;margin:10px 0} .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--neon),var(--cyan));animation:load 2s forwards} @keyframes load{to{width:100%}}
+
+/* ===== TERMINAL ===== */ .terminal{background:#050b12;border:1px solid #13202d;border-radius:14px;padding:12px;font-family:monospace;font-size:12px;color:#8cffd2} .term-line{opacity:0;animation:term 1.2s forwards} .term-line:nth-child(1){animation-delay:.2s} .term-line:nth-child(2){animation-delay:.6s} .term-line:nth-child(3){animation-delay:1s} @keyframes term{to{opacity:1}} </style>
+
+</head>
+<body>
+<div class="bg-grid"></div><div class="card">
+  <div class="header"><h1 class="glitch" data-text="HACK TOOL APK">HACK TOOL APK</h1></div>  <!-- PAGE 1 -->  <section id="p1" class="hero page">
+    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=400" alt="hack" />
+    <h2>Advanced Utility</h2>
+    <p>Auto • Secure • Fast</p>
+    <div style="margin-top:14px">
+      <button id="getHack" class="btn btn-primary pulse">GET HACK</button>
+    </div>
+  </section>  <!-- PAGE 2 -->  <section id="p2" class="page hidden">
+    <h3 style="margin-bottom:8px">Complete Verification</h3>
+    <div id="tasks"></div>
+    <div id="verified" class="tick hidden">✔ All channels verified</div>
+  </section>  <!-- PAGE 3 -->  <section id="p3" class="page hidden">
+    <h3>Finalizing</h3>
+    <div class="progress"><i></i></div>
+    <div class="terminal">
+      <div class="term-line">[+] Initializing modules…</div>
+      <div class="term-line">[+] Checking access tokens…</div>
+      <div class="term-line">[✓] Ready</div>
+    </div>
+    <div style="margin-top:12px" class="tick">✔ Done</div>
+    <a href="https://t.me/tebbebdbdj" target="_blank" class="btn btn-primary">OPEN HACK LINK</a>
+  </section>  </div><script>
+// ===== STATIC CHANNELS =====
+const channels = [
+  {name:'Join Channel 1', link:'https://t.me/+AQW2T-3s36Y0OWE1'},
+  {name:'Join Channel 2', link:'https://t.me/+xyfHXKLZalsyMmM1'},
+  {name:'Join Channel 3', link:'https://t.me/+BIL3coGTJegyMTY1'},
+  {name:'Join Channel 4', link:'https://t.me/+PBO33qlkJhdmZTM1'},
+  {name:'Join Channel 5', link:'https://t.me/+yyXctUaotIQ1MjE1'},
+  {name:'Join Channel 6', link:'https://t.me/addlist/dPBc2s0xOOUwYzk1'},
+  {name:'Join Channel 7', link:'https://t.me/addlist/yqAg5J_fs6AyMmE1'}
+];
+let joined = [];
+
+// ===== INIT =====
+document.getElementById('getHack').addEventListener('click',()=>{
+  joined = channels.map(()=>false);
+  document.getElementById('p1').classList.add('hidden');
+  document.getElementById('p2').classList.remove('hidden');
+  renderTasks();
+});
+
+function renderTasks(){
+  const box=document.getElementById('tasks'); box.innerHTML='';
+  channels.forEach((c,i)=>{
+    const d=document.createElement('div'); d.className='task';
+    d.innerHTML=`<span>${c.name}</span><a href="${c.link}" target="_blank">Join</a>`;
+    const a=d.querySelector('a');
+    a.addEventListener('click',()=>verify(i,a));
+    box.appendChild(d);
+  });
+}
+
+function verify(i,el){
+  joined[i]=true; el.textContent='Joined ✔'; el.style.pointerEvents='none';
+  if(joined.every(v=>v)){
+    document.getElementById('verified').classList.remove('hidden');
+    setTimeout(()=>{
+      document.getElementById('p2').classList.add('hidden');
+      document.getElementById('p3').classList.remove('hidden');
+    },900);
+  }
+}
+</script></body>
+</html>
